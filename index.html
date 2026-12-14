@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrey Patel: a quantum decoder chip, built in a weekend</title>
+<meta name="description" content="Shrey Patel, Cambridge. A quantum error-correction decoder level with Google's matching decoder on Google's own Willow data, laid out as a chip ready to manufacture, with every result re-checked and open to verification.">
+<meta property="og:title" content="Shrey Patel: a quantum decoder chip, built in a weekend">
+<meta property="og:description" content="Level with Google's matching decoder on Google's own Willow data, in verified hardware code, with a chip layout ready to manufacture.">
+<meta property="og:image" content="https://shrey17.github.io/decoder-site/img/og-chip.jpg">
+<meta property="og:url" content="https://shrey17.github.io/decoder-site/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <a class="mh-name" href="#top">Shrey Patel</a>
+  <nav class="mh-nav" aria-label="Sections">
+    <a href="#decoder">Decoder</a>
+    <a href="#second-chip">Second chip</a>
+    <a href="#records">Tables</a>
+    <a href="#cooling">Cooling</a>
+    <a href="#method">Method</a>
+    <a href="#next">Next</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="opening">
+  <p class="who">Shrey Patel, third-year Economics undergraduate at Fitzwilliam College, University of Cambridge</p>
+  <h1>In one weekend, with one desktop computer and a fleet of AI agents I directed, I built a quantum error-correction decoder that is level with Google&rsquo;s own matching decoder on Google&rsquo;s own data, and laid out the chip ready for manufacture.</h1>
+  <p class="lede">A decoder reads a quantum computer&rsquo;s error checks every cycle and works out what went wrong, fast enough to keep up. Mine scores <span class="n">0.7587%</span> logical error per cycle on 6.3&nbsp;million held-out recordings from Google&rsquo;s Willow chip. Google&rsquo;s own correlated matching decoder scores <span class="n">0.7597%</span> on the same shots. A separate agent rebuilt the whole result in a different simulator and got the same answer on every shot. The code, test benches and scoring scripts are public, so anyone can re-run the distance-3 and distance-5 results from Google&rsquo;s data.</p>
+</section>
+
+<figure class="hero">
+  <div class="hero-grid">
+    <div class="hero-main">
+      <img src="img/chip-decoder-1440.webp" srcset="img/chip-decoder-900.webp 900w, img/chip-decoder-1440.webp 1440w" sizes="(min-width: 1100px) 760px, 100vw" width="1440" height="720" alt="Full layout of the distance-3 decoder chip: dense red horizontal and blue vertical wiring across a rectangle of six tiles, crossed by thick blue power straps.">
+    </div>
+    <div class="hero-detail">
+      <img src="img/chip-decoder-detail-600.webp" srcset="img/chip-decoder-detail-600.webp 600w, img/chip-decoder-detail-900.webp 900w" sizes="(min-width: 1100px) 340px, 100vw" width="900" height="675" alt="Close-up of a 40 by 30 micrometre patch of the same layout, showing individual wires and two power straps." loading="lazy">
+    </div>
+  </div>
+  <figcaption><b>The decoder chip, drawn from its final layout file.</b> Six Tiny Tapeout tiles on IHP&rsquo;s 130&nbsp;nm process, 637&nbsp;&times;&nbsp;314&nbsp;&micro;m, holding 9,699 logic cells. The red and blue lines are its metal wiring layers; the thick blue bands carry power. The close-up is a patch of the same layout about 30&nbsp;&micro;m tall, where individual wires are visible.</figcaption>
+</figure>
+
+<section class="keynums" aria-label="Key results">
+  <div class="kn">
+    <p class="kn-big">0.7587%</p>
+    <p class="kn-text">error per cycle at distance&nbsp;3, against <span class="n">0.7597%</span> for Google&rsquo;s matching decoder on the same 6.3&nbsp;million shots</p>
+  </div>
+  <div class="kn">
+    <p class="kn-big">6 tiles</p>
+    <p class="kn-text">a finished chip layout that passes every Tiny Tapeout manufacturing check; <span class="n">€595</span> to <span class="n">€795</span> to make</p>
+  </div>
+  <div class="kn">
+    <p class="kn-big">28 hours</p>
+    <p class="kn-text">from the first decoder run on Willow data to a distance-5 design routed for one off-the-shelf FPGA board</p>
+  </div>
+</section>
+
+<article class="essay">
+
+<section id="decoder" class="sec">
+  <p class="secno">1</p>
+  <h2>A decoder level with Google&rsquo;s, in hardware</h2>
+  <p>Quantum computers make errors all the time. To correct them, the chip measures a set of checks every cycle (1.1&nbsp;&micro;s on Willow), and a decoder has to work out from those checks what went wrong before the next cycle arrives. Google published millions of these recordings from Willow, together with the predictions of its own decoders. That makes it possible to score a new decoder on real hardware data, shot for shot, against Google&rsquo;s.</p>
+  <p>My decoder is an exact matching decoder with a small lookup table in front of it. The table sets the weight of each possible error from the nearby checks of the other type, in the same and neighbouring cycles, so a single matching pass accounts for errors that trip both kinds of check. The whole thing is written as hardware description code (Verilog). Its few settings were tuned on even-numbered shots, frozen, and then scored once on the odd-numbered shots it had never seen.</p>
+
+  <figure class="fig">
+    <div class="dp"><div class="dp-panel"><p class="dp-title"><b>Distance 3</b> 6,300,000 held-out shots</p><ul class="dp-rows"><li class="dp-row k-ens"><span class="dp-name">Google, ensemble decoder (Libra)</span><span class="dp-track"><i class="dp-dot" style="left:3.77%"></i></span><span class="dp-val">0.7113%</span></li><li class="dp-row k-ens"><span class="dp-name">Google, ensemble of 51 matchers (Harmony)</span><span class="dp-track"><i class="dp-dot" style="left:9.67%"></i></span><span class="dp-val">0.7290%</span></li><li class="dp-row k-this"><span class="dp-name">This decoder, verified hardware code</span><span class="dp-track"><i class="dp-dot" style="left:19.57%"></i></span><span class="dp-val">0.7587%</span></li><li class="dp-row k-google"><span class="dp-name">Google, correlated matching</span><span class="dp-track"><i class="dp-dot" style="left:19.90%"></i></span><span class="dp-val">0.7597%</span></li><li class="dp-row k-other"><span class="dp-name">Previous version of this decoder</span><span class="dp-track"><i class="dp-dot" style="left:24.23%"></i></span><span class="dp-val">0.7727%</span></li><li class="dp-row k-other"><span class="dp-name">PyMatching, two-pass correlated</span><span class="dp-track"><i class="dp-dot" style="left:36.43%"></i></span><span class="dp-val">0.8093%</span></li><li class="dp-row k-other"><span class="dp-name">PyMatching, standard</span><span class="dp-track"><i class="dp-dot" style="left:96.23%"></i></span><span class="dp-val">0.9887%</span></li></ul><div class="dp-axis"><span class="dp-name"></span><span class="dp-ticks"><span class="dp-tick" style="left:0.00%">0.70</span><span class="dp-tick" style="left:33.33%">0.80</span><span class="dp-tick" style="left:66.67%">0.90</span><span class="dp-tick" style="left:100.00%">1.00</span></span><span class="dp-val"></span></div></div><div class="dp-panel"><p class="dp-title"><b>Distance 5</b> 168,000 held-out shots</p><ul class="dp-rows"><li class="dp-row k-google"><span class="dp-name">Google, correlated matching</span><span class="dp-track"><i class="dp-dot" style="left:8.07%"></i></span><span class="dp-val">0.4026%</span></li><li class="dp-row k-this"><span class="dp-name">This decoder, verified hardware code</span><span class="dp-track"><i class="dp-dot" style="left:8.14%"></i></span><span class="dp-val">0.4028%</span></li><li class="dp-row k-other"><span class="dp-name">PyMatching, two-pass correlated</span><span class="dp-track"><i class="dp-dot" style="left:13.25%"></i></span><span class="dp-val">0.4171%</span></li><li class="dp-row k-other"><span class="dp-name">PyMatching, standard</span><span class="dp-track"><i class="dp-dot" style="left:92.61%"></i></span><span class="dp-val">0.6393%</span></li></ul><div class="dp-axis"><span class="dp-name"></span><span class="dp-ticks"><span class="dp-tick" style="left:7.14%">0.40</span><span class="dp-tick" style="left:42.86%">0.50</span><span class="dp-tick" style="left:78.57%">0.60</span></span><span class="dp-val"></span></div></div><div class="dp-panel"><p class="dp-title"><b>Distance 7</b> 84,000 held-out shots</p><ul class="dp-rows"><li class="dp-row k-this"><span class="dp-name">This design, integer model</span><span class="dp-track"><i class="dp-dot" style="left:8.12%"></i></span><span class="dp-val">0.2103%</span></li><li class="dp-row k-google"><span class="dp-name">Google, correlated matching</span><span class="dp-track"><i class="dp-dot" style="left:8.12%"></i></span><span class="dp-val">0.2103%</span></li><li class="dp-row k-other"><span class="dp-name">PyMatching, two-pass correlated</span><span class="dp-track"><i class="dp-dot" style="left:13.88%"></i></span><span class="dp-val">0.2247%</span></li><li class="dp-row k-other"><span class="dp-name">PyMatching, standard</span><span class="dp-track"><i class="dp-dot" style="left:92.32%"></i></span><span class="dp-val">0.4208%</span></li></ul><div class="dp-axis"><span class="dp-name"></span><span class="dp-ticks"><span class="dp-tick" style="left:4.00%">0.20</span><span class="dp-tick" style="left:44.00%">0.30</span><span class="dp-tick" style="left:84.00%">0.40</span></span><span class="dp-val"></span></div></div></div>
+    <div class="legend" aria-hidden="true"><span class="lg lg-this">this work</span><span class="lg lg-google">Google</span><span class="lg lg-other">open-source and earlier designs</span></div>
+    <figcaption><b>Figure 1. Logical error per cycle on Google&rsquo;s public Willow recordings, lower is better.</b> Within each panel every decoder is scored on identical shots. At distance&nbsp;3 a paired test against Google&rsquo;s correlated matcher gives z&nbsp;=&nbsp;+0.04: a statistical tie. At distances&nbsp;5 and&nbsp;7 it ties Google&rsquo;s matcher again and beats PyMatching&rsquo;s two-pass correlated matching (z&nbsp;=&nbsp;&minus;5.6 and &minus;5.9). Distance&nbsp;3 is scored from the hardware code itself; distance&nbsp;5 from the hardware code with its weight table computed in software; distance&nbsp;7 from the design&rsquo;s integer model. Google&rsquo;s ensemble decoders, shown at distance&nbsp;3, run many matchers side by side and score lower still.</figcaption>
+  </figure>
+
+  <ul class="facts">
+    <li><b>Bit-exact.</b> Replaying all 6,300,000 held-out distance-3 shots (772.65&nbsp;million rounds) through the Verilog gave 0 mismatches against the reference model. A re-check by a separate agent regenerated the code, replayed every shot in a second simulator with its own data reader, and found 0 differences. Changing a single table entry produces mismatches, so the test can fail.</li>
+    <li><b>Distance 5 in hardware code.</b> The whole distance-5 decoder apart from its weight table is Verilog: 0 mismatches against the model on all 168,000 held-out shots, confirmed in two further simulators.</li>
+  </ul>
+
+  <h3>The chip</h3>
+  <p>The distance-3 decoder passes the full Tiny Tapeout chip flow on IHP&rsquo;s 130&nbsp;nm process: zero routing, design-rule and antenna errors, a layout that matches its schematic, timing met at all three process corners at <span class="n">33.3&nbsp;MHz</span> (about 690&nbsp;ns per round, inside Willow&rsquo;s 1.1&nbsp;&micro;s cycle), and all 10 pre-submission checks. The routed gate-level netlist matched the model on all 350,000 held-out shots of its circuit. A re-check by a separate agent re-ran the layout, timing, pre-submission and gate-level tests on the exact submission files: all pass. Six tiles cost <span class="n">€480</span>; with a demo board, <span class="n">€595</span> to <span class="n">€795</span>. The next shuttle closes on 8&nbsp;March 2027 and chips come back around August 2027.</p>
+  <p>Each chip decodes one of Willow&rsquo;s 18 distance-3 circuits, because its weight tables are built in. Its bench result is fixed before fabrication: on that circuit&rsquo;s 350,000 held-out shots it must make exactly 119,427 errors (<span class="n">0.6608%</span> per round) at 23 clocks per round. Before the chip comes back, the same design goes on a small FPGA board: built and checked in simulation; board arriving in January.</p>
+
+  <h3>Distance 5 fits one FPGA</h3>
+  <p>Distance 5 needs far more logic. After rewriting its controller&rsquo;s longest logic chains and moving a distance table into block memory, the whole decoder routes on a single Gowin GW5AST-138 FPGA at <span class="n">34.35&nbsp;MHz</span>, still bit-exact on every held-out shot. The complete board design, with a serial link and on-chip memories, routes at <span class="n">32.26&nbsp;MHz</span>. The hardest of the eight Willow circuits needs <span class="n">33.97&nbsp;MHz</span> to keep up on average (34.99&nbsp;MHz with a 3% margin). So real-time distance-5 decoding on one off-the-shelf board is within about 5%, by the open tools&rsquo; timing estimate.</p>
+
+  <figure class="fig">
+    <div class="ck"><div class="ck-head"><span class="ck-name">Circuit</span><span class="ck-headtrack">Clock needed to keep up</span><span class="ck-val">MHz</span></div><ul class="ck-rows"><li class="ck-lines" aria-hidden="true"><span class="ck-name"></span><span class="ck-track"><i class="ck-line ck-board" style="left:62.60%"><span>32.26 MHz: board design, routed</span></i></span><span class="ck-val"></span></li><li class="ck-row"><span class="ck-name">q4_7 X</span><span class="ck-track"><i class="ck-bar" style="width:29.40%"></i><i class="ck-margin" style="left:29.40%;width:8.70%"></i></span><span class="ck-val">28.94</span></li><li class="ck-row"><span class="ck-name">q4_7 Z</span><span class="ck-track"><i class="ck-bar" style="width:38.70%"></i><i class="ck-margin" style="left:38.70%;width:9.00%"></i></span><span class="ck-val">29.87</span></li><li class="ck-row"><span class="ck-name">q6_5 X</span><span class="ck-track"><i class="ck-bar" style="width:44.60%"></i><i class="ck-margin" style="left:44.60%;width:9.10%"></i></span><span class="ck-val">30.46</span></li><li class="ck-row"><span class="ck-name">q6_5 Z</span><span class="ck-track"><i class="ck-bar" style="width:43.50%"></i><i class="ck-margin" style="left:43.50%;width:9.10%"></i></span><span class="ck-val">30.35</span></li><li class="ck-row"><span class="ck-name">q6_9 X</span><span class="ck-track"><i class="ck-bar" style="width:58.70%"></i><i class="ck-margin" style="left:58.70%;width:9.50%"></i></span><span class="ck-val">31.87</span></li><li class="ck-row"><span class="ck-name">q6_9 Z</span><span class="ck-track"><i class="ck-bar" style="width:79.70%"></i><i class="ck-margin" style="left:79.70%;width:10.20%"></i></span><span class="ck-val">33.97</span></li><li class="ck-row"><span class="ck-name">q8_7 X</span><span class="ck-track"><i class="ck-bar" style="width:55.10%"></i><i class="ck-margin" style="left:55.10%;width:9.50%"></i></span><span class="ck-val">31.51</span></li><li class="ck-row"><span class="ck-name">q8_7 Z</span><span class="ck-track"><i class="ck-bar" style="width:73.50%"></i><i class="ck-margin" style="left:73.50%;width:10.00%"></i></span><span class="ck-val">33.35</span></li></ul><div class="ck-axis"><span class="ck-name"></span><span class="ck-ticks"><span class="ck-tick" style="left:0.00%">26</span><span class="ck-tick" style="left:20.00%">28</span><span class="ck-tick" style="left:40.00%">30</span><span class="ck-tick" style="left:60.00%">32</span><span class="ck-tick" style="left:80.00%">34</span><span class="ck-tick" style="left:100.00%">36</span></span><span class="ck-val"></span></div></div>
+    <figcaption><b>Figure 2. Clock each Willow distance-5 circuit needs for the decoder to keep pace with the chip, against the routed clock of the complete board design on one GW5AST-138 FPGA.</b> The pale extension adds a 3% safety margin. At 32.26&nbsp;MHz six of the eight circuits keep up on average; the two hardest need 3% and 5% more. Timing is the open tools&rsquo; estimate after routing.</figcaption>
+  </figure>
+
+  <p>Where this sits: Google&rsquo;s 2024 Willow paper describes a one-pass correlated matcher of this family for its own real-time decoding. What is new here is a small, cheap, open hardware version, verified bit for bit and scored on Google&rsquo;s real data. I found no other hardware decoder scored on Willow&rsquo;s public data that matches Google&rsquo;s matcher.</p>
+
+  <aside class="verify">
+    <h4>How to check</h4>
+    <ol>
+      <li>Data: Google&rsquo;s Willow recordings and its decoders&rsquo; stored predictions, <a href="https://zenodo.org/records/13273331">Zenodo record 13273331</a>.</li>
+      <li>Code, test benches and scoring scripts, with instructions to rescore every decoder from Google&rsquo;s files and replay shots through the Verilog: <a href="https://github.com/Shrey17/willow-decoder">github.com/Shrey17/willow-decoder</a>.</li>
+      <li>Chip: the Tiny Tapeout repository, with the design, its test bench and the build that runs Tiny Tapeout&rsquo;s chip flow, <a href="https://github.com/Shrey17/tt-qec-d3-decoder">github.com/Shrey17/tt-qec-d3-decoder</a>.</li>
+    </ol>
+  </aside>
+</section>
+
+<section id="second-chip" class="sec">
+  <p class="secno">2</p>
+  <h2>A second chip: one set of pins, many protocols</h2>
+  <p>For the Jane Street Tiny Tapeout competition (entries close 18&nbsp;January 2027) I built a chip that speaks wire protocols from firmware. Four small programmable pin engines share a 128-word memory and run UART, SPI, I2C, WS2812 LED-strip and CRC programs, with transmit-only USB working in simulation. It hardens in 8&nbsp;&times;&nbsp;4 tiles at <span class="n">36&nbsp;MHz</span> with timing met at every corner and all 10 pre-submission checks passing, and the routed netlist passes 13 of 13 protocol tests. A 400,000-cycle random lockstep against an independent model found zero mismatches and caught 4 of 4 deliberately planted bugs.</p>
+  <figure class="fig">
+    <img src="img/chip-protocol-1400.webp" srcset="img/chip-protocol-800.webp 800w, img/chip-protocol-1400.webp 1400w" sizes="(min-width: 1100px) 840px, 100vw" width="1400" height="589" alt="Full layout of the protocol-emulator chip: a long rectangle of dense red and blue wiring, darker where the four engines are packed most tightly." loading="lazy">
+    <figcaption><b>The protocol-emulator chip, drawn from its submission layout file.</b> 1,724&nbsp;&times;&nbsp;711&nbsp;&micro;m, 32 tiles on IHP&rsquo;s 130&nbsp;nm process.</figcaption>
+  </figure>
+</section>
+
+<section id="records" class="sec">
+  <p class="secno">3</p>
+  <h2>Beating entries in public tables of mathematics</h2>
+  <p>Some public tables of best-known mathematical objects have gone untouched for years. The same machine, searching them, beat published entries in two of them within hours.</p>
+
+  <h3>Ten larger circulant graphs</h3>
+  <p>The <a href="http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_Circulant_Graphs">Combinatorics Wiki</a> lists the largest known circulant graphs for each degree and diameter: networks where every node connects the same way, which matter for designing interconnects. The table was last edited on 24&nbsp;November 2019. I found ten larger graphs. At degree&nbsp;18 and diameter&nbsp;5, for example, the table&rsquo;s record is 8,425 nodes and the new graph has <span class="n">9,081</span>. Each graph is fully described by its short list of generators, so anyone can check it. The buttons below run that check in your browser.</p>
+
+  <figure class="fig wide">
+    <p class="scrollhint">The table scrolls sideways to show each graph&rsquo;s generators and its check button.</p>
+    <div class="tablewrap">
+      <table class="rec">
+        <thead><tr><th>Degree</th><th>Diameter</th><th>Table record</th><th>New</th><th class="gainbar">Gain</th><th>Generators (plus their negatives)</th><th>Check here</th></tr></thead>
+        <tbody><tr data-n="5881" data-deg="16" data-dia="5" data-gens="1 522 779 849 1098 2597 2699 2877"><td class="num">16</td><td class="num">5</td><td class="num">5,847</td><td class="num strong">5,881</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:7.27%"></i></span><span class="gb-txt">+34 (0.6%)</span></td><td class="gens"><code>1 522 779 849 1098 2597 2699 2877</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr><tr data-n="578" data-deg="17" data-dia="3" data-gens="1 13 43 98 189 205 251 256 289"><td class="num">17</td><td class="num">3</td><td class="num">570</td><td class="num strong">578</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:17.54%"></i></span><span class="gb-txt">+8 (1.4%)</span></td><td class="gens"><code>1 13 43 98 189 205 251 256 289</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr><tr data-n="2022" data-deg="17" data-dia="4" data-gens="1 79 175 295 329 674 947 959 1011"><td class="num">17</td><td class="num">4</td><td class="num">1,954</td><td class="num strong">2,022</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:43.50%"></i></span><span class="gb-txt">+68 (3.5%)</span></td><td class="gens"><code>1 79 175 295 329 674 947 959 1011</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr><tr data-n="6914" data-deg="17" data-dia="5" data-gens="1 1248 1408 1521 1741 1772 2749 3142 3457"><td class="num">17</td><td class="num">5</td><td class="num">6,468</td><td class="num strong">6,914</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:86.19%"></i></span><span class="gb-txt">+446 (6.9%)</span></td><td class="gens"><code>1 1248 1408 1521 1741 1772 2749 3142 3457</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr><tr data-n="9081" data-deg="18" data-dia="5" data-gens="1 337 922 1768 1960 2393 3530 3662 4484"><td class="num">18</td><td class="num">5</td><td class="num">8,425</td><td class="num strong">9,081</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:97.33%"></i></span><span class="gb-txt">+656 (7.8%)</span></td><td class="gens"><code>1 337 922 1768 1960 2393 3530 3662 4484</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr><tr data-n="774" data-deg="19" data-dia="3" data-gens="1 13 88 184 209 244 263 337 379 387"><td class="num">19</td><td class="num">3</td><td class="num">722</td><td class="num strong">774</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:90.03%"></i></span><span class="gb-txt">+52 (7.2%)</span></td><td class="gens"><code>1 13 88 184 209 244 263 337 379 387</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr><tr data-n="2830" data-deg="19" data-dia="4" data-gens="1 6 239 296 433 521 807 1223 1396 1415"><td class="num">19</td><td class="num">4</td><td class="num">2,696</td><td class="num strong">2,830</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:62.13%"></i></span><span class="gb-txt">+134 (5.0%)</span></td><td class="gens"><code>1 6 239 296 433 521 807 1223 1396 1415</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr><tr data-n="9756" data-deg="19" data-dia="5" data-gens="1 770 841 1663 2818 3475 3674 4325 4849 4878"><td class="num">19</td><td class="num">5</td><td class="num">9,652</td><td class="num strong">9,756</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:13.47%"></i></span><span class="gb-txt">+104 (1.1%)</span></td><td class="gens"><code>1 770 841 1663 2818 3475 3674 4325 4849 4878</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr><tr data-n="821" data-deg="20" data-dia="3" data-gens="1 51 99 123 138 161 267 295 340 351"><td class="num">20</td><td class="num">3</td><td class="num">815</td><td class="num strong">821</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:9.20%"></i></span><span class="gb-txt">+6 (0.7%)</span></td><td class="gens"><code>1 51 99 123 138 161 267 295 340 351</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr><tr data-n="3371" data-deg="20" data-dia="4" data-gens="1 34 75 132 479 502 591 1175 1303 1485"><td class="num">20</td><td class="num">4</td><td class="num">3,175</td><td class="num strong">3,371</td><td class="gainbar"><span class="gb"><i class="gb-new" style="width:77.17%"></i></span><span class="gb-txt">+196 (6.2%)</span></td><td class="gens"><code>1 34 75 132 479 502 591 1175 1303 1485</code></td><td class="chk"><button type="button" class="vbtn">Check</button><output></output></td></tr></tbody>
+      </table>
+    </div>
+    <figcaption><b>Table 1. Ten circulant graphs larger than the Combinatorics Wiki records.</b> The bar shows the gain in nodes over the record, in per cent. A circulant graph on <i>n</i> nodes joins node <i>i</i> to <i>i</i>&nbsp;&plusmn;&nbsp;<i>g</i> (mod <i>n</i>) for each generator <i>g</i>; for odd degree the last generator is <i>n</i>/2. &ldquo;Check&rdquo; builds the graph and measures its degree and diameter by breadth-first search. Every graph was also confirmed by two separate exact checkers and a re-check by a separate agent.</figcaption>
+  </figure>
+
+  <h3>Quantum error-correcting codes</h3>
+  <p><a href="https://codetables.de">Codetables.de</a> lists the best known quantum codes. Two new qubit codes reach distance&nbsp;10 where the table shows 9: <span class="n">[[109,59,10]]</span> and <span class="n">[[111,61,&ge;10]]</span>. Eight codes over a five-letter alphabet (GF(5)) reach distance&nbsp;7 where the table shows 6, and an entanglement-assisted code, <span class="n">[[62,28,11;17]]</span>, beats the listed 9. Every distance is proven by at least two programs that share no code. The codes were submitted on 14&nbsp;December and are awaiting the maintainers&rsquo; check.</p>
+
+  <aside class="verify">
+    <h4>How to check</h4>
+    <ol>
+      <li>Graphs: press &ldquo;Check&rdquo; in Table&nbsp;1, or compare with the <a href="http://combinatoricswiki.org/wiki/The_Degree_Diameter_Problem_for_Circulant_Graphs">wiki table</a>.</li>
+      <li>Codes: compare the distances above with the current entries on <a href="https://codetables.de">codetables.de</a>.</li>
+    </ol>
+  </aside>
+</section>
+
+<section id="cooling" class="sec">
+  <p class="secno">4</p>
+  <h2>A cold plate for an AI chip</h2>
+  <p>The ITherm 2027 cold-plate competition asks for a 3D-printed copper plate that cools a GPU and its stacked HBM memory, within strict printing rules. My design caps the fins over the memory so the water stays in the channels where the heat is. In a 3D flow and heat model, it keeps the memory dies at <span class="n">68.65</span> to <span class="n">69.11&nbsp;&deg;C</span> across six model variants, under the 70&nbsp;&deg;C limit, where the organisers&rsquo; baseline plate, in the same model, runs at 72.18 to 73.82&nbsp;&deg;C. The figure of merit is <span class="n">+0.098</span> to <span class="n">+0.135</span>, and the pressure drop is 1.31&nbsp;psi against a 4&nbsp;psi limit. The model also showed why nothing printable near this design gets much lower: of the 24.7&nbsp;&deg;C rise above the inlet water at the hottest memory die, only about 6.4&nbsp;&deg;C comes from moving heat into the water, the part a fin design can change. The rest is set by the fixed die stack, baseplate and water flow. The entry is due on 5&nbsp;January 2027; the organisers print and measure the semi-finalists&rsquo; plates.</p>
+  <figure class="fig">
+    <ul class="co-rows"><li class="co-lines" aria-hidden="true"><span class="co-name"></span><span class="co-track"><i class="co-limit" style="left:37.50%"><span>70 °C limit</span></i></span><span class="co-val"></span></li><li class="co-row"><span class="co-name">No bores, no eddy</span><span class="co-track"><i class="co-link" style="left:21.63%;width:63.62%"></i><i class="co-dot co-base" style="left:85.25%"></i><i class="co-dot co-new" style="left:21.63%"></i></span><span class="co-val">68.73 °C</span></li><li class="co-row"><span class="co-name">No bores, eddy</span><span class="co-track"><i class="co-link" style="left:21.00%;width:53.87%"></i><i class="co-dot co-base" style="left:74.87%"></i><i class="co-dot co-new" style="left:21.00%"></i></span><span class="co-val">68.68 °C</span></li><li class="co-row"><span class="co-name">Bores, no eddy</span><span class="co-track"><i class="co-link" style="left:26.37%;width:53.63%"></i><i class="co-dot co-base" style="left:80.00%"></i><i class="co-dot co-new" style="left:26.37%"></i></span><span class="co-val">69.11 °C</span></li><li class="co-row"><span class="co-name">Bores, eddy</span><span class="co-track"><i class="co-link" style="left:25.87%;width:44.63%"></i><i class="co-dot co-base" style="left:70.50%"></i><i class="co-dot co-new" style="left:25.87%"></i></span><span class="co-val">69.07 °C</span></li><li class="co-row"><span class="co-name">Bores, exit matched, no eddy</span><span class="co-track"><i class="co-link" style="left:21.25%;width:47.12%"></i><i class="co-dot co-base" style="left:68.37%"></i><i class="co-dot co-new" style="left:21.25%"></i></span><span class="co-val">68.70 °C</span></li><li class="co-row"><span class="co-name">Bores, exit matched, eddy</span><span class="co-track"><i class="co-link" style="left:20.63%;width:44.13%"></i><i class="co-dot co-base" style="left:64.75%"></i><i class="co-dot co-new" style="left:20.63%"></i></span><span class="co-val">68.65 °C</span></li></ul><div class="co-axis"><span class="co-name"></span><span class="co-ticks"><span class="co-tick" style="left:0.00%">67</span><span class="co-tick" style="left:12.50%">68</span><span class="co-tick" style="left:25.00%">69</span><span class="co-tick" style="left:37.50%">70</span><span class="co-tick" style="left:50.00%">71</span><span class="co-tick" style="left:62.50%">72</span><span class="co-tick" style="left:75.00%">73</span><span class="co-tick" style="left:87.50%">74</span><span class="co-tick" style="left:100.00%">75</span></span><span class="co-val"></span></div>
+    <div class="legend" aria-hidden="true"><span class="lg lg-base">organisers&rsquo; baseline plate</span><span class="lg lg-this">my plate</span></div>
+    <figcaption><b>Figure 3. Hottest HBM memory temperature in six variants of the 3D model.</b> Each row changes how the inlet bores, outlet and turbulent mixing are modelled. The new plate stays under the limit in all six; the GPU temperature is unchanged to within 0.02&nbsp;&deg;C.</figcaption>
+  </figure>
+</section>
+
+<section id="method" class="sec">
+  <p class="secno">5</p>
+  <h2>How the work was done</h2>
+  <p>I did all of this by directing AI agents on one desktop computer; I did not write the Verilog by hand. I chose where to look and set the rule for what to back: hardware that stronger AI makes faster and cheaper to build, with an advantage that better AI cannot copy.</p>
+
+  <dl class="ledger">
+    <div><dt>308</dt><dd>agent runs between 18:00 on Saturday 12 and 22:42 on Sunday 13&nbsp;December 2026, producing 306 written reports</dd></div>
+    <div><dt>21</dt><dd>independent re-checks. Every positive result was re-checked by a separate agent that had not seen the first one&rsquo;s reasoning</dd></div>
+    <div><dt>15</dt><dd>leads that failed or came back weak, written up beside the wins</dd></div>
+  </dl>
+
+  <figure class="fig wide">
+    <ol class="tl" aria-label="Agent runs started per hour"><li class="tl-col" title="Sat 17:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sat 18:00, 97 runs started"><span class="tl-stack"><i class="tl-a" style="height:100.00%"></i><i class="tl-b" style="height:0.00%"></i></span><span class="tl-h">Sat 18:00</span></li><li class="tl-col" title="Sat 19:00, 2 runs started"><span class="tl-stack"><i class="tl-a" style="height:2.06%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sat 20:00, 8 runs started, 4 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:4.12%"></i><i class="tl-b" style="height:4.12%"></i></span></li><li class="tl-col" title="Sat 21:00, 7 runs started, 3 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:4.12%"></i><i class="tl-b" style="height:3.09%"></i></span></li><li class="tl-col" title="Sat 22:00, 7 runs started, 4 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:3.09%"></i><i class="tl-b" style="height:4.12%"></i></span></li><li class="tl-col" title="Sat 23:00, 6 runs started, 1 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:5.15%"></i><i class="tl-b" style="height:1.03%"></i></span></li><li class="tl-col" title="Sun 00:00, 2 runs started"><span class="tl-stack"><i class="tl-a" style="height:2.06%"></i><i class="tl-b" style="height:0.00%"></i></span><span class="tl-h">Sun 00:00</span></li><li class="tl-col" title="Sun 01:00, 66 runs started"><span class="tl-stack"><i class="tl-a" style="height:68.04%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 02:00, 63 runs started"><span class="tl-stack"><i class="tl-a" style="height:64.95%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 03:00, 21 runs started, 1 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:20.62%"></i><i class="tl-b" style="height:1.03%"></i></span></li><li class="tl-col" title="Sun 04:00, 3 runs started"><span class="tl-stack"><i class="tl-a" style="height:3.09%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 05:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 06:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 07:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 08:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 09:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 10:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 11:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 12:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span><span class="tl-h">Sun 12:00</span></li><li class="tl-col" title="Sun 13:00, 9 runs started"><span class="tl-stack"><i class="tl-a" style="height:9.28%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 14:00, 3 runs started, 2 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:1.03%"></i><i class="tl-b" style="height:2.06%"></i></span></li><li class="tl-col" title="Sun 15:00, 3 runs started"><span class="tl-stack"><i class="tl-a" style="height:3.09%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 16:00, 2 runs started, 1 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:1.03%"></i><i class="tl-b" style="height:1.03%"></i></span></li><li class="tl-col" title="Sun 17:00, 3 runs started, 1 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:2.06%"></i><i class="tl-b" style="height:1.03%"></i></span></li><li class="tl-col" title="Sun 18:00, 4 runs started, 3 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:1.03%"></i><i class="tl-b" style="height:3.09%"></i></span></li><li class="tl-col" title="Sun 19:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 20:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li><li class="tl-col" title="Sun 21:00, 2 runs started, 1 of them re-checks"><span class="tl-stack"><i class="tl-a" style="height:1.03%"></i><i class="tl-b" style="height:1.03%"></i></span></li><li class="tl-col" title="Sun 22:00, 0 runs started"><span class="tl-stack"><i class="tl-a" style="height:0.00%"></i><i class="tl-b" style="height:0.00%"></i></span></li></ol>
+    <div class="legend" aria-hidden="true"><span class="lg lg-a">agent runs started in that hour</span><span class="lg lg-b">of which independent re-checks</span></div>
+    <figcaption><b>Figure 4. Agent runs started each hour, Saturday evening to Sunday night.</b> The tallest bar is 97 runs. The first wave was broad research across five fields; the later runs built, verified and re-checked the decoder, the chips, the table entries and the cold plate.</figcaption>
+  </figure>
+
+  <h3>The rules every experiment followed</h3>
+  <ul class="facts">
+    <li>The test protocol was written down before any scoring.</li>
+    <li>Settings were tuned on one part of the data and frozen; the held-out part was scored once.</li>
+    <li>Every hardware check included a deliberately planted fault, to prove the check could fail.</li>
+    <li>Re-checks used different simulators and their own readers of the raw data.</li>
+  </ul>
+
+  <h3>What the re-checks changed</h3>
+  <ul class="facts">
+    <li>The word &ldquo;first&rdquo; was narrowed: an FPGA decoder had already run on 1,008 Willow shots on 3&nbsp;December 2026, though far less accurately. What stands is that no other hardware decoder found matches Google&rsquo;s matcher on Willow data.</li>
+    <li>A distance-5 buffer reported as 25 rounds turned out to need 26.</li>
+    <li>A paper draft had 6 of more than 100 numbers corrected, and its novelty claim narrowed after the re-check found a one-pass method in Google&rsquo;s 2024 Willow paper.</li>
+    <li>A brain-sensor simulation point quoted at 50% was a lucky draw; the re-run gave 44.6%.</li>
+  </ul>
+
+  <h3>Some of what did not work</h3>
+  <ul class="facts">
+    <li>A spike sorter built in logic produced no clusters on a real neural recording.</li>
+    <li>A published water-quality &ldquo;virtual sensor&rdquo; score of R&sup2;&nbsp;0.983 did not transfer: on 50 English river stations, holding out whole stations or the most recent period gave R&sup2; below zero.</li>
+    <li>A laser-weeder aiming model, tested on 54 farm sessions it had never seen, hit 58% of weeds within 5&nbsp;mm and came within 5&nbsp;mm of 7% of crop plants, against a pass mark of 80% and 2%.</li>
+  </ul>
+</section>
+
+<section id="next" class="sec">
+  <p class="secno">6</p>
+  <h2>What I&rsquo;m working towards</h2>
+
+  <h3>A brain link for healthy people, with no surgery</h3>
+  <p>Brain interfaces are the other area I am working on: today the leading devices need surgery. Decoding what someone types from brain signals measured outside the head still needs magnetic sensors inside a shielded room or a room-sized coil frame. I want a wearable sensor array that works in an ordinary room. This is at the simulation stage. On Meta&rsquo;s public typing recordings, a keystroke decoder loses about 5 points of character accuracy each time sensor noise doubles, which sets a concrete hardware target: roughly 100 well-matched sensor cells. The next step is to measure two things nobody has measured: how far real magnetic interference near a desk departs from the simple shape the correcting software assumes, and how steady real sensor gains are over minutes.</p>
+
+  <h3>Hardware that gets better as AI gets better</h3>
+  <p>The decoder went from first run to a chip ready to manufacture in about a day. Each improvement in AI makes that loop faster and cheaper, while the output stays physical: chips, boards and the measurements only they produce. Next is an electronics bench that agents operate on real circuit boards. Four boards are designed and pass every design check, and the bench costs about <span class="n">£372</span> to build; in a simulated dry run the agent named the exact planted fault in 13 of 15 cases.</p>
+
+  <h3>Dates</h3>
+  <ul class="dates">
+    <li><span class="d">5 Jan 2027</span> ITherm cold-plate entry due</li>
+    <li><span class="d">18 Jan 2027</span> Jane Street Tiny Tapeout competition closes</li>
+    <li><span class="d">8 Mar 2027</span> Tiny Tapeout shuttle closes, with the decoder chip</li>
+    <li><span class="d">Aug 2027</span> Chips due back, to be measured against the predictions fixed in advance</li>
+  </ul>
+
+  <h3>Also</h3>
+  <p>I run an online exam-preparation and tutoring business that makes five figures a month.</p>
+</section>
+
+<section id="contact" class="sec contact">
+  <p class="secno">7</p>
+  <h2>Contact</h2>
+  <p class="contact-line"><a href="https://github.com/Shrey17">github.com/Shrey17</a></p>
+</section>
+
+</article>
+</main>
+
+<footer class="foot">
+  <p>Updated 14 December 2026. Set in Source Serif 4 and IBM Plex Mono. Chip images are drawn directly from the layout files.</p>
+</footer>
+
+<script src="verify.js" defer></script>
+</body>
+</html>
