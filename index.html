@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shrey Patel: a quantum decoder, from first run to chip layout in a weekend</title>
-<meta name="description" content="Shrey Patel, Cambridge. A quantum error-correction decoder level with Google's matching decoder on Google's own Willow data, laid out as a chip ready to manufacture, with every result re-checked and open to verification.">
+<meta name="description" content="Shrey Patel, Cambridge. A quantum error-correction decoder level with Google's matching decoder on Google's own Willow data, laid out as a chip that is on hold while a known fault is fixed, with every result re-checked and open to verification.">
 <meta property="og:title" content="Shrey Patel: a quantum decoder, from first run to chip layout in a weekend">
-<meta property="og:description" content="Level with Google's matching decoder on Google's own Willow data, in verified hardware code, with a chip layout ready to manufacture.">
+<meta property="og:description" content="Level with Google's matching decoder on Google's own Willow data, in verified hardware code, with a chip layout that is on hold while a known fault is fixed.">
 <meta property="og:image" content="https://shrey17.github.io/decoder-site/img/og-chip.jpg">
 <meta property="og:url" content="https://shrey17.github.io/decoder-site/">
 <meta property="og:type" content="website">
@@ -33,7 +33,7 @@
 
 <section class="opening">
   <p class="who">Shrey Patel, third-year Economics undergraduate at Fitzwilliam College, University of Cambridge</p>
-  <h1>In one weekend, with one desktop computer and a fleet of AI agents I directed, I built a quantum error-correction decoder that is level with Google&rsquo;s own correlated matching decoder on Google&rsquo;s own data, and laid out the chip ready for manufacture.</h1>
+  <h1>In one weekend, with one desktop computer and a fleet of AI agents I directed, I built a quantum error-correction decoder that is level with Google&rsquo;s own correlated matching decoder on Google&rsquo;s own data, and laid out the chip, which is on hold while a known fault is fixed.</h1>
   <p class="lede">A decoder reads a quantum computer&rsquo;s error checks every cycle and works out what went wrong, fast enough to keep up. Mine scores <span class="n">0.7587%</span> logical error per cycle on 6.3&nbsp;million held-out recordings from Google&rsquo;s Willow chip. Google&rsquo;s own correlated matching decoder scores <span class="n">0.7597%</span> on the same shots. A separate agent rebuilt the whole result in a different simulator and got the same answer on every shot. The code, test benches and scoring scripts are public, so anyone can re-run the distance-3 and distance-5 results from Google&rsquo;s data.</p>
 </section>
 
@@ -56,7 +56,7 @@
   </div>
   <div class="kn">
     <p class="kn-big">6 tiles</p>
-    <p class="kn-text">a finished chip layout that passes every Tiny Tapeout manufacturing check; <span class="n">€595</span> to <span class="n">€795</span> to make</p>
+    <p class="kn-text">a finished chip layout that passes every Tiny Tapeout manufacturing check, on hold while a known fault is fixed; <span class="n">€595</span> to <span class="n">€795</span> to make</p>
   </div>
   <div class="kn">
     <p class="kn-big">28 hours</p>
@@ -89,6 +89,7 @@
 
   <h3>The chip</h3>
   <p>The distance-3 decoder passes the full Tiny Tapeout chip flow on IHP&rsquo;s 130&nbsp;nm process: zero routing, design-rule and antenna errors, a layout that matches its schematic, timing met at all three process corners at <span class="n">33.3&nbsp;MHz</span> (about 690&nbsp;ns per round, inside Willow&rsquo;s 1.1&nbsp;&micro;s cycle), and all 10 pre-submission checks. The routed gate-level netlist matched the model on all 350,000 held-out shots of its circuit. A re-check by a separate agent re-ran the layout, timing, pre-submission and gate-level tests on the exact submission files: all pass. Six tiles cost <span class="n">€480</span>; with a demo board, <span class="n">€595</span> to <span class="n">€795</span>. The next shuttle closes on 8&nbsp;March 2027 and chips come back around August 2027.</p>
+  <p><strong>The chip is on hold and should not be made yet.</strong> If a new shot is started while the decoder is still finishing one of four or more rounds, the old answer can come back. Waiting for its ready signal avoids this. The scores on this page are not affected.</p>
   <p>Each chip decodes one of Willow&rsquo;s 18 distance-3 circuits, because its weight tables are built in. Its bench result is fixed before fabrication: on that circuit&rsquo;s 350,000 held-out shots it must make exactly 119,427 errors (<span class="n">0.6608%</span> per round) at 23 clocks per round. Before the chip comes back, the same design goes on a small FPGA board: built for the board and checked in simulation; the board arrives this month.</p>
 
   <h3>Distance 5 fits one FPGA</h3>
@@ -217,7 +218,7 @@
   <p>Brain interfaces are the other area I am working on: today the leading devices need surgery. Decoding what someone types from brain signals measured outside the head still needs magnetic sensors inside a shielded room or a room-sized coil frame. I want a wearable sensor array that works in an ordinary room. This is at the simulation stage. On Meta&rsquo;s public typing recordings, a keystroke decoder loses about 5 points of character accuracy each time sensor noise doubles, which sets a concrete hardware target: roughly 100 well-matched sensor cells. The next step is to measure two things nobody has measured: how far real magnetic interference near a desk departs from the simple shape the correcting software assumes, and how steady real sensor gains are over minutes.</p>
 
   <h3>Hardware that gets better as AI gets better</h3>
-  <p>The decoder went from first run to a chip ready to manufacture in about a day. Each improvement in AI makes that loop faster and cheaper, while the output stays physical: chips, boards and the measurements only they produce. Next is an electronics bench that agents operate on real circuit boards. Four boards are designed and pass every design check, and the bench costs about <span class="n">£372</span> to build; in a simulated dry run the agent named the exact planted fault in 13 of 15 cases.</p>
+  <p>The decoder went from first run to a finished chip layout in about a day; the chip is on hold while a known fault is fixed. Each improvement in AI makes that loop faster and cheaper, while the output stays physical: chips, boards and the measurements only they produce. Next is an electronics bench that agents operate on real circuit boards. Four boards are designed and pass every design check, and the bench costs about <span class="n">£372</span> to build; in a simulated dry run the agent named the exact planted fault in 13 of 15 cases.</p>
 
   <h3>Dates</h3>
   <ul class="dates">
