@@ -88,9 +88,9 @@
   </ul>
 
   <h3>The chip</h3>
-  <p>The distance-3 decoder passes the full Tiny Tapeout chip flow on IHP&rsquo;s 130&nbsp;nm process: zero routing, design-rule and antenna errors, a layout that matches its schematic, timing met at all three process corners at <span class="n">33.3&nbsp;MHz</span> (about 690&nbsp;ns per round, inside Willow&rsquo;s 1.1&nbsp;&micro;s cycle), and all 10 pre-submission checks. The routed gate-level netlist matched the model on all 350,000 held-out shots of its circuit. A re-check by a separate agent re-ran the layout, timing, pre-submission and gate-level tests on the exact submission files: all pass. Six tiles cost <span class="n">€480</span>; with a demo board, <span class="n">€595</span> to <span class="n">€795</span>. The next shuttle closes on 8&nbsp;March 2027 and chips come back around August 2027.</p>
-  <p><strong>The chip is on hold and should not be made yet.</strong> If a new shot is started while the decoder is still finishing one of four or more rounds, the old answer can come back. Waiting for its ready signal avoids this. The scores on this page are not affected.</p>
-  <p>Each chip decodes one of Willow&rsquo;s 18 distance-3 circuits, because its weight tables are built in. Its bench result is fixed before fabrication: on that circuit&rsquo;s 350,000 held-out shots it must make exactly 119,427 errors (<span class="n">0.6608%</span> per round) at 23 clocks per round. Before the chip comes back, the same design goes on a small FPGA board: built for the board and checked in simulation; the board arrives this month.</p>
+  <p>The distance-3 decoder passes the full Tiny Tapeout chip flow on IHP&rsquo;s 130&nbsp;nm process: zero routing, design-rule and antenna errors, a layout that matches its schematic, timing met at all three process corners at <span class="n">33.3&nbsp;MHz</span> (about 690&nbsp;ns per round, inside Willow&rsquo;s 1.1&nbsp;&micro;s cycle), and all 10 pre-submission checks. The routed gate-level netlist matched the model on all 350,000 held-out shots of its circuit. A re-check by a separate agent re-ran the layout, timing, pre-submission and gate-level tests on the exact submission files: all pass, but none of them tested for the fault described below. Six tiles cost <span class="n">€480</span>; with a demo board, <span class="n">€595</span> to <span class="n">€795</span>. The next shuttle closes on 8&nbsp;March 2027, and its chips come back around August 2027. This chip goes in only if its repair passes by then.</p>
+  <p><strong>The chip is on hold and should not be made yet.</strong> If a new shot is started in the last eight clocks before the decoder finishes the one before, the old answer can come back as the new one. Waiting for its ready signal avoids this. The scores on this page are not affected.</p>
+  <p>Each chip decodes one of Willow&rsquo;s 18 distance-3 circuits, because its weight tables are built in. Its bench result is fixed before fabrication: on that circuit&rsquo;s 350,000 held-out shots it must make exactly 119,427 errors (<span class="n">0.6608%</span> per round) at 23 clocks per round. Before any chip is made, the same design goes on a small FPGA board: built for the board and checked in simulation; the board arrives this month.</p>
 
   <h3>Distance 5 fits one FPGA</h3>
   <p>Distance 5 needs far more logic. After rewriting its controller&rsquo;s longest logic chains and moving a distance table into block memory, the decoder logic routes on a single Gowin GW5AST-138 FPGA at <span class="n">34.35&nbsp;MHz</span>, still bit-exact on every held-out shot. The complete board design, with a serial link and on-chip memories, routes at <span class="n">32.26&nbsp;MHz</span>. The hardest of the eight Willow circuits needs <span class="n">33.97&nbsp;MHz</span> to keep up on average (34.99&nbsp;MHz with a 3% margin). So at the board design&rsquo;s estimated clock, six of the eight distance-5 circuits keep pace with Willow on average, and the two hardest need 3% and 5% more. That is the open tools&rsquo; timing estimate, and the weight table still runs on the host computer.</p>
@@ -224,8 +224,8 @@
   <ul class="dates">
     <li><span class="d">5 Jan 2027</span> ITherm cold-plate entry due</li>
     <li><span class="d">18 Jan 2027</span> Jane Street Tiny Tapeout competition closes</li>
-    <li><span class="d">8 Mar 2027</span> Tiny Tapeout shuttle closes, with the decoder chip</li>
-    <li><span class="d">Aug 2027</span> Chips due back, to be measured against the predictions fixed in advance</li>
+    <li><span class="d">8 Mar 2027</span> Tiny Tapeout shuttle closes. The decoder chip goes in only if its repair passes by then</li>
+    <li><span class="d">Aug 2027</span> That shuttle&rsquo;s chips due back. If the decoder is on it, it is measured against the predictions fixed in advance</li>
   </ul>
 
   <h3>Also</h3>
@@ -242,7 +242,7 @@
 </main>
 
 <footer class="foot">
-  <p>Updated 14 December 2026. Set in Source Serif 4 and IBM Plex Mono. Chip images are drawn directly from the layout files.</p>
+  <p>Updated 22 December 2026. Set in Source Serif 4 and IBM Plex Mono. Chip images are drawn directly from the layout files.</p>
 </footer>
 
 <script src="verify.js" defer></script>
